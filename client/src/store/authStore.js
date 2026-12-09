@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import api from '../api/axios';
 
-const useAuthStore = create((set, get) => ({
+const useAuthStore = create((set) => ({
   user: null,
   isAuthenticated: false,
   isLoading: true,
@@ -25,7 +25,7 @@ const useAuthStore = create((set, get) => ({
   logout: async () => {
     try {
       await api.post('/auth/logout');
-    } catch (e) { /* silent */ }
+    } catch { /* silent */ }
     localStorage.removeItem('accessToken');
     set({ user: null, isAuthenticated: false, isLoading: false });
   },
@@ -39,7 +39,7 @@ const useAuthStore = create((set, get) => ({
       }
       const { data } = await api.get('/auth/me');
       set({ user: data.user, isAuthenticated: true, isLoading: false });
-    } catch (error) {
+    } catch {
       localStorage.removeItem('accessToken');
       set({ user: null, isAuthenticated: false, isLoading: false });
     }

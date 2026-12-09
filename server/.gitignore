@@ -19,8 +19,8 @@ yarn-debug.log*
 pnpm-debug.log*
 
 # Runtime uploads
-server/uploads/*
-!server/uploads/.gitkeep
+uploads/*
+!uploads/.gitkeep
 
 # OS & Editor files
 .DS_Store

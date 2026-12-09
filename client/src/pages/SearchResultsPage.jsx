@@ -5,19 +5,20 @@ import { useSearchMovies } from '../hooks/useMovies';
 import { useDebounce } from '../hooks/useDebounce';
 import MovieCard from '../components/ui/MovieCard';
 import { MovieGridSkeleton } from '../components/ui/SkeletonLoader';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export default function SearchResultsPage() {
   const [searchParams] = useSearchParams();
-  const initialQuery = searchParams.get('q') || '';
-  const [query, setQuery] = useState(initialQuery);
+  const searchQuery = searchParams.get('q') || '';
+  const [query, setQuery] = useState(searchQuery);
+  const [previousSearchQuery, setPreviousSearchQuery] = useState(searchQuery);
   const debouncedQuery = useDebounce(query, 300);
   const { data: movies, isLoading } = useSearchMovies(debouncedQuery);
 
-  useEffect(() => {
-    const q = searchParams.get('q');
-    if (q) setQuery(q);
-  }, [searchParams]);
+  if (searchQuery !== previousSearchQuery) {
+    setPreviousSearchQuery(searchQuery);
+    setQuery(searchQuery);
+  }
 
   return (
     <div className="min-h-screen bg-bg-primary pt-20 pb-10 px-4 md:px-12">

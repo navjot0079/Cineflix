@@ -1,13 +1,10 @@
 import { motion } from 'framer-motion';
-import { FiTrash2 } from 'react-icons/fi';
-import { useWatchlist, useRemoveFromWatchlist } from '../hooks/useMovies';
+import { useWatchlist } from '../hooks/useMovies';
 import MovieCard from '../components/ui/MovieCard';
 import { MovieGridSkeleton } from '../components/ui/SkeletonLoader';
-import toast from 'react-hot-toast';
 
 export default function WatchlistPage() {
   const { data: watchlist, isLoading } = useWatchlist();
-  const removeFromWatchlist = useRemoveFromWatchlist();
 
   return (
     <div className="min-h-screen bg-bg-primary pt-20 pb-10 px-4 md:px-12">

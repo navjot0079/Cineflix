@@ -11,7 +11,7 @@ import toast from 'react-hot-toast';
 
 export default function MovieDetailsPage() {
   const { id } = useParams();
-  const { user, isAuthenticated } = useAuthStore();
+  const { isAuthenticated } = useAuthStore();
   const { openTrailer } = useUIStore();
   const { data: movie, isLoading } = useMovie(id);
   const { data: similar } = useSimilarMovies(id);

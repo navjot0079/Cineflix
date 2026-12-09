@@ -118,11 +118,37 @@ npm run dev:client
 │   ├── seeders/              # TMDB catalog sync entrypoint
 │   ├── utils/                # Nodemailer email templates
 │   ├── .env.example
+│   ├── render.yaml           # Render Blueprint
 │   └── server.js             # Entry point
 │
 ├── .gitignore
 └── package.json
 ```
+
+## 🚀 Deployment (Backend on Render + Frontend on Vercel)
+
+### 1. Deploy Backend on Render
+1. Push this repository to GitHub.
+2. In Render, click **New + -> Blueprint** and set the Blueprint Path to `server/render.yaml`, or create a **Web Service** with:
+   - **Root Directory**: `server`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+   - **Health Check Path**: `/api/health`
+3. Set these **Environment Variables** on Render:
+   - `NODE_ENV=production`
+   - `MONGODB_URI=<your MongoDB Atlas connection string>`
+   - `TMDB_API_KEY=<your TMDB API key or Read Access Token>`
+   - `JWT_SECRET=<strong random secret>`
+   - `JWT_REFRESH_SECRET=<strong random secret>`
+   - `CLIENT_URL=https://<your-vercel-app>.vercel.app` (comma-separated if multiple origins)
+4. Copy your deployed Render URL (e.g., `https://cineflix-ai-api.onrender.com`).
+
+### 2. Deploy Frontend on Vercel
+1. In Vercel, click **Add New -> Project** and import your GitHub repo.
+2. Set **Root Directory** to `client` (Framework Preset: **Vite**).
+3. Add **Environment Variable**:
+   - `VITE_API_URL=https://<your-render-service>.onrender.com/api`
+4. Deploy. Once live, ensure `CLIENT_URL` on Render matches your exact Vercel URL so CORS and cross-origin refresh cookies work.
 
 ## 📄 License
 

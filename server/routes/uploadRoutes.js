@@ -10,10 +10,10 @@ router.post('/', upload.single('image'), (req, res) => {
     return res.status(400).json({ error: 'No image uploaded' });
   }
 
-  // Return the path starting with /uploads so the frontend can access it directly
+  const baseUrl = `${req.protocol}://${req.get('host')}`;
   res.json({
     message: 'Image uploaded successfully',
-    imageUrl: `/uploads/${req.file.filename}`,
+    imageUrl: `${baseUrl}/uploads/${req.file.filename}`,
   });
 });
 
